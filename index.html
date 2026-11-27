@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marché Express : prototype de marketplace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Marché Express</h1>
+<input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+<button class="cartbtn" id="open" type="button">Panier (<span id="cnt">0</span>)</button>
+</header>
+<div class="flash" role="timer">Vente flash : fin dans <span id="clock">--:--:--</span></div>
+<main>
+<div class="tools">
+<div id="cats" role="group" aria-label="Catégories" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<select id="sort" aria-label="Trier"><option value="pop">Populaires</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option><option value="disc">Meilleures remises</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+
+<aside id="cart" aria-label="Panier">
+<button class="close" id="close" type="button" aria-label="Fermer le panier">✕</button>
+<h2 style="margin:0 0 6px">Votre panier</h2>
+<div class="items" id="items"></div>
+<div>
+<div class="prog"><i id="bar"></i></div>
+<div class="meta" id="ship"></div>
+<p style="font-size:1.1rem;margin:8px 0"><b>Total : <span id="tot">0,00 €</span></b></p>
+<button class="pay" id="pay" type="button" disabled>Passer la commande</button>
+<div id="msg" aria-live="polite"></div>
+</div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
